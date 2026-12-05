@@ -4,124 +4,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ciekawostki o Windows 7</title>
+<title>Windows 7</title>
+
 <style>
+* { box-sizing: border-box; }
+
 body {
-  background:#101010;
-  color:#00ff66;
-  font-family:Arial;
-  text-align:center;
-  padding:15px;
+  margin: 0;
+  overflow: hidden;
+  background: #080808;
+  font-family: Tahoma, Arial, sans-serif;
 }
-h1 {color:#38ff80}
-button {
-  background:#00dd66;
-  border:0;
-  padding:15px 25px;
-  margin:8px;
-  border-radius:7px;
-  font-weight:bold;
-}
-#downloads {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
-  gap:12px;
-  max-width:750px;
-  margin:25px auto;
-}
+
 .window {
-  background:#222;
-  border:1px solid #00ff66;
-  border-radius:8px;
-  padding:10px;
-  color:white;
+  position: fixed;
+  width: 190px;
+  height: 115px;
+  background: linear-gradient(#f4f4f4, #c9d8e8);
+  border: 2px solid #6b91b5;
+  border-radius: 7px;
+  box-shadow: 0 5px 18px #0009;
+  animation: fly linear infinite alternate;
+  pointer-events: none;
 }
-.picture {
-  height:90px;
-  background:linear-gradient(135deg,#0879c9,#55d9e8,#153b8d);
-  border-radius:5px;
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  font-weight:bold;
-}
-.track {
-  height:9px;
-  background:#444;
-  margin-top:12px;
-  border-radius:10px;
-}
+
 .bar {
-  height:9px;
-  width:0%;
-  background:#00ff66;
-  border-radius:10px;
+  height: 25px;
+  padding: 4px 8px;
+  color: #173c60;
+  font-size: 13px;
+  background: linear-gradient(#d9efff, #8ebce0);
 }
-.small {font-size:12px}
+
+.content {
+  display: flex;
+  height: 85px;
+  justify-content: center;
+  align-items: center;
+  color: #111;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.picture {
+  position: fixed;
+  font-size: 38px;
+  font-weight: 900;
+  color: #ff2222;
+  background: yellow;
+  border: 5px solid red;
+  padding: 12px;
+  box-shadow: 0 0 15px red;
+  animation: fly linear infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes fly {
+  0% { transform: translate(0, 0) rotate(-10deg); }
+  25% { transform: translate(30vw, 25vh) rotate(15deg); }
+  50% { transform: translate(-15vw, 50vh) rotate(-15deg); }
+  75% { transform: translate(45vw, -20vh) rotate(12deg); }
+  100% { transform: translate(10vw, 20vh) rotate(-8deg); }
+}
+
+#soundInfo {
+  position: fixed;
+  z-index: 99999;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  background: #222;
+  padding: 12px 18px;
+  border-radius: 8px;
+}
 </style>
 </head>
+
 <body>
 
-<h1>Ciekawostki o Windows 7</h1>
-<p>Windows 7 Photo Downloader</p>
-<p id="status">Gotowy do pobierania</p>
-
-<button onclick="start()">START – POBIERZ</button>
-<button onclick="stop()">STOP</button>
-
-<div id="downloads"></div>
+<div id="soundInfo">Dotknij ekranu, aby włączyć dźwięk</div>
 
 <script>
-let timers = [];
-let running = false;
+// Latające okna
+for (let i = 0; i < 15; i++) {
+  const win = document.createElement("div");
+  win.className = "window";
+  win.style.left = Math.random() * 75 + "vw";
+  win.style.top = Math.random() * 75 + "vh";
+  win.style.animationDuration = (5 + Math.random() * 8) + "s";
+  win.style.animationDelay = (-Math.random() * 10) + "s";
 
-function start() {
-  if(running) return;
-  running = true;
-  document.getElementById("downloads").innerHTML = "";
-  document.getElementById("status").textContent =
-    "Pobieranie zdjęć...";
+  win.innerHTML = `
+    <div class="bar">Windows 7</div>
+    <div class="content">GÓWNO</div>
+  `;
 
-  for(let i=1;i<=10;i++) {
-    let box = document.createElement("div");
-    box.className = "window";
-    box.innerHTML = `
-      <div class="picture">Windows 7</div>
-      <p class="small">windows7_${i}.jpg</p>
-      <div class="track"><div class="bar"></div></div>
-      <p class="small progress">0%</p>
-      <p class="small state">Łączenie...</p>
-    `;
-    document.getElementById("downloads").appendChild(box);
+  document.body.appendChild(win);
+}
 
-    let progress = 0;
-    let bar = box.querySelector(".bar");
-    let number = box.querySelector(".progress");
-    let state = box.querySelector(".state");
+// Latające obrazki z napisem
+for (let i = 0; i < 10; i++) {
+  const img = document.createElement("div");
+  img.className = "picture";
+  img.textContent = "GÓWNO";
+  img.style.left = Math.random() * 80 + "vw";
+  img.style.top = Math.random() * 80 + "vh";
+  img.style.animationDuration = (6 + Math.random() * 9) + "s";
+  img.style.animationDelay = (-Math.random() * 10) + "s";
 
-    let timer = setInterval(() => {
-      progress = Math.min(100,progress + Math.floor(Math.random()*9+3));
-      bar.style.width = progress + "%";
-      number.textContent = progress + "%";
+  document.body.appendChild(img);
+}
 
-      if(progress >= 100) {
-        clearInterval(timer);
-        state.textContent = "Zakończono";
-      }
-    }, Math.random()*500+200);
+// Dźwięk po dotknięciu
+let started = false;
 
-    timers.push(timer);
+function startSound() {
+  if (started) return;
+  started = true;
+
+  document.getElementById("soundInfo").style.display = "none";
+
+  function speak() {
+    if (!started) return;
+
+    const msg = new SpeechSynthesisUtterance(
+      "Mam gówno w dupie lalalalala"
+    );
+
+    msg.lang = "pl-PL";
+    msg.rate = 1.15;
+    msg.volume = 1;
+
+    msg.onend = () => {
+      if (started) setTimeout(speak, 1500);
+    };
+
+    speechSynthesis.speak(msg);
   }
+
+  speak();
 }
 
-function stop() {
-  timers.forEach(clearInterval);
-  timers = [];
-  running = false;
-  document.getElementById("status").textContent =
-    "Symulacja zatrzymana";
-}
+document.addEventListener("click", startSound);
+document.addEventListener("touchstart", startSound);
 </script>
 
 </body>
 </html>
+
